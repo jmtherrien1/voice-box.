@@ -1,0 +1,6 @@
+{
+  "name": "voice-box",
+  "private": true,
+  "scripts": { "test": "node tests/check.js" },
+  "devDependencies": { "wrangler": "^4" }
+}

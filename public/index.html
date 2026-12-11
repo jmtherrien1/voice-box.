@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Box</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">🎛️</div>
+  <div>
+    <h1>Voice Box</h1>
+    <div class="sub">Live voice changer for the stream</div>
+  </div>
+  <div class="spacer"></div>
+  <button id="mute" class="big">🔊 Live (M)</button>
+</header>
+
+<main>
+  <section class="startCard">
+    <button id="start" class="go">▶ Start Voice Box</button>
+    <p id="status">Click Start, then let Chrome use your microphone.</p>
+  </section>
+
+  <section>
+    <h2>Pick a voice <span class="hint">or press the number key while this tab is in front</span></h2>
+    <div id="voices" class="grid"></div>
+  </section>
+
+  <section class="row">
+    <div class="card">
+      <h2>Tweak <span id="tweakName"></span></h2>
+      <label>Pitch <b id="vPitch">0</b><input id="tPitch" type="range" min="-12" max="12" step="1"></label>
+      <label>Echo<input id="tEcho" type="range" min="0" max="0.6" step="0.05"></label>
+      <label>Room sound<input id="tReverb" type="range" min="0" max="0.8" step="0.05"></label>
+      <label>Robot<input id="tRobot" type="range" min="0" max="1" step="0.05"></label>
+      <button id="reset" class="small">Reset this voice</button>
+    </div>
+    <div class="card">
+      <h2>Levels</h2>
+      <div class="meter"><span>Your mic</span><div class="bar"><i id="inBar"></i></div></div>
+      <div class="meter"><span>Going out</span><div class="bar"><i id="outBar"></i></div></div>
+      <h2 style="margin-top:18px">Setup</h2>
+      <label>Microphone<select id="mic"><option>Click Start first</option></select></label>
+      <label>Send voice to<select id="send"><option>Click Start first</option></select></label>
+      <p id="cableWarn" class="warn" hidden>I can't find VB-Cable. Pick "CABLE Input" here once it's installed.</p>
+      <label class="check"><input id="hear" type="checkbox"> Let me hear myself</label>
+      <label>In my headphones<select id="hearDev"></select></label>
+      <label>How loud<input id="hearVol" type="range" min="0" max="1" step="0.05"></label>
+      <label class="check"><input id="clean" type="checkbox"> Clean up background noise</label>
+    </div>
+  </section>
+
+  <section class="card help">
+    <h2>Hooking it up (one time)</h2>
+    <ol>
+      <li>Here, "Send voice to" should say <b>CABLE Input</b>.</li>
+      <li><b>OBS:</b> add an Audio Input Capture source and pick <b>CABLE Output</b>. Mute your regular mic in OBS.</li>
+      <li><b>Fortnite:</b> Settings, Audio, Voice Chat Input Device: <b>CABLE Output</b>.</li>
+      <li><b>Discord:</b> Settings, Voice &amp; Video, Input Device: <b>CABLE Output</b>.</li>
+    </ol>
+    <p>"Normal" sends your plain voice, so you can leave everything on CABLE Output. Keep this tab open while you stream. If the tab closes, your mic goes quiet.</p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
